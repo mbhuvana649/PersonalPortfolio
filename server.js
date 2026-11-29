@@ -20,6 +20,7 @@ app.get('/test-db', (req, res) => {
 });
 
 app.post('/contact', async (req, res) => {
+    console.lof("Contact form request received!");
     try {
         const { name, email, message } = req.body || {};
 
