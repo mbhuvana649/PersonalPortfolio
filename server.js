@@ -87,6 +87,44 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+app.get('/export-excel', async (req, res) => {
+    try {
+        const result = await db.query(
+            'SELECT name, email, message FROM contact_message ORDER BY id'
+        );
+
+        const worksheet = XLSX.utils.json_to_sheet(result.rows);
+
+        const workbook = XLSX.utils.book_new();
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            worksheet,
+            'Contacts'
+        );
+
+        const excelBuffer = XLSX.write(workbook, {
+            bookType: 'xlsx',
+            type: 'buffer'
+        });
+
+        res.setHeader(
+            'Content-Disposition',
+            'attachment; filename="contacts.xlsx"'
+        );
+
+        res.setHeader(
+            'Content-Type',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        );
+
+        res.send(excelBuffer);
+
+    } catch (error) {
+        console.error('EXCEL EXPORT ERROR:', error);
+        res.status(500).send('Excel export failed');
+    }
+});
 app.get('/test-db', async (req, res) => {
   try {
     const result = await db.query('SELECT NOW()');
