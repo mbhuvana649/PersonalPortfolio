@@ -28,7 +28,8 @@ contactForm.addEventListener("submit", async function(event) {
         alert("Message failed! Server error: " + response.status);
     }
 
-} catch (error) {
+    } catch (error) {
     alert("Backend connection failed!");
     console.error(error);
-}
+    }
+});
