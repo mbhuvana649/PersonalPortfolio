@@ -11,6 +11,7 @@ app.get('/', (req, res) => {
 });
 app.get('/test-db', (req, res) => {
     db.query('SELECT NOW() AS current_time', (err, result) => {
+        console.log("QUERY CALLBACK ENTERED");
         if (err) {
             console.log('Database test failed:', err);
             return res.status(500).send('Database connection failed');
