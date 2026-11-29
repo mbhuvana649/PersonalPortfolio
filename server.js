@@ -56,7 +56,7 @@ app.post('/contact', async (req, res) => {
         }
 
         const result = await db.query(
-            'INSERT INTO contact_message (name, email, message) VALUES ($1, $2, $3)',
+            'INSERT INTO contact_message (name, email, message) VALUES ($1, $2, $3)RETURNING id',
             [cleanName, cleanEmail, cleanMessage]
         );
         console.log("Database insert successful.Rows inserted:",result.rowCount);
