@@ -25,6 +25,8 @@ app.post('/contact', async (req, res) => {
         const { name, email, message } = req.body || {};
         console.log("Starting database insert....");
         console.log("Calling PostgreSQL....");
+        console.log("DATABASE_URL exists:",!! process.env.DATABASE_URL);
+
 
         if (!name || !email || !message) {
             return res.status(400).json({
