@@ -23,6 +23,8 @@ app.post('/contact', async (req, res) => {
     console.log("Contact form request received!");
     try {
         const { name, email, message } = req.body || {};
+        console.log("Starting database insert....");
+        console.log("Calling PostgreSQL....");
 
         if (!name || !email || !message) {
             return res.status(400).json({
