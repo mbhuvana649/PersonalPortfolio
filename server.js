@@ -59,6 +59,7 @@ app.post('/contact', async (req, res) => {
             'INSERT INTO contact_message (name, email, message) VALUES ($1, $2, $3)',
             [cleanName, cleanEmail, cleanMessage]
         );
+        console.log("Database insert successful.Rows inserted:",result.rowCount);
 
         return res.status(201).json({
             success: true,
