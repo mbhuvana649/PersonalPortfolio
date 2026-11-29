@@ -9,15 +9,19 @@ app.use(express.json());
 app.get('/', (req, res) => {
     res.send('My Personal Portfolio Backend is Working!');
 });
-app.get('/test-db', (req, res) => {
-    db.query('SELECT NOW() AS current_time', (err, result) => {
-        console.log("QUERY CALLBACK ENTERED");
-        if (err) {
-            console.log('Database test failed:', err);
-            return res.status(500).send('Database connection failed');
-        }
-        res.send('PostgreSQL Connected Successfully! ' + result.rows[0].current_time);
-    });
+app.get('/test-db', async (req, res) => {
+    try {
+        const result = await db.query(
+            "INSERT INTO contact_message(name, email, message) VALUES($1, $2, $3) RETURNING *",
+            ['Database Test', 'dbtest@example.com', 'Direct database insert test']
+        );
+
+        console.log("TEST INSERT SUCCESS:", result.rows);
+        res.send('INSERT SUCCESS! Check Aiven.');
+    } catch (err) {
+        console.error("TEST INSERT ERROR:", err);
+        res.status(500).send('INSERT FAILED! Check Render Logs.');
+    }
 });
 
 app.post('/contact', async (req, res) => {
